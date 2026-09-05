@@ -1,0 +1,18 @@
+{
+    "files.associations": {
+        "terragrunt.hcl": "terraform",
+        "*.tfvars": "terraform",
+        "*.tf": "terraform",
+        "*.tf.override": "terraform",
+        "stat.h": "c",
+        "types.h": "c",
+        "user.h": "c",
+        "param.h": "c",
+        "defs.h": "c",
+        "spinlock.h": "c",
+        "memlayout.h": "c",
+        "riscv.h": "c",
+        "proc.h": "c",
+        "syscall.h": "c"
+    }
+}
