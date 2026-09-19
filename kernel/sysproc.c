@@ -11,10 +11,10 @@ uint64
 sys_exit(void)
 {
   int n;
-  if(argint(0, &n) < 0)
+  if (argint(0, &n) < 0)
     return -1;
   exit(n);
-  return 0;  // not reached
+  return 0; // not reached
 }
 
 uint64
@@ -33,7 +33,7 @@ uint64
 sys_wait(void)
 {
   uint64 p;
-  if(argaddr(0, &p) < 0)
+  if (argaddr(0, &p) < 0)
     return -1;
   return wait(p);
 }
@@ -44,11 +44,11 @@ sys_sbrk(void)
   int addr;
   int n;
 
-  if(argint(0, &n) < 0)
+  if (argint(0, &n) < 0)
     return -1;
-  
+
   addr = myproc()->sz;
-  if(growproc(n) < 0)
+  if (growproc(n) < 0)
     return -1;
   return addr;
 }
@@ -59,13 +59,14 @@ sys_sleep(void)
   int n;
   uint ticks0;
 
-
-  if(argint(0, &n) < 0)
+  if (argint(0, &n) < 0)
     return -1;
   acquire(&tickslock);
   ticks0 = ticks;
-  while(ticks - ticks0 < n){
-    if(myproc()->killed){
+  while (ticks - ticks0 < n)
+  {
+    if (myproc()->killed)
+    {
       release(&tickslock);
       return -1;
     }
@@ -75,12 +76,45 @@ sys_sleep(void)
   return 0;
 }
 
-
 #ifdef LAB_PGTBL
-int
-sys_pgaccess(void)
+int sys_pgaccess(void)
 {
-  // lab pgtbl: your code here.
+  uint64 start_va;
+  if (argaddr(0, &start_va) < 0)
+  {
+    return -1;
+  }
+
+  int page_count;
+  if (argint(1, &page_count))
+  {
+    return -1;
+  }
+
+  uint64 user_access_map;
+  if (argaddr(2, &user_access_map) < 0)
+  {
+    return -1;
+  }
+
+  uint64 access_map = 0;
+
+  for (int i = 0; i < page_count; i++)
+  {
+    pte_t *entry = walk(myproc()->pagetable, (start_va + (i * PGSIZE)), 0);
+    if (entry && (*entry & PTE_A))
+    {
+      access_map = (access_map | 1L << i);
+
+      *entry &= ~PTE_A;
+    }
+  }
+
+  if (copyout(myproc()->pagetable, user_access_map, (char *)&access_map, 8) < 0)
+  {
+    return -1;
+  }
+
   return 0;
 }
 #endif
@@ -90,7 +124,7 @@ sys_kill(void)
 {
   int pid;
 
-  if(argint(0, &pid) < 0)
+  if (argint(0, &pid) < 0)
     return -1;
   return kill(pid);
 }
