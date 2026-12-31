@@ -1,0 +1,17 @@
+{
+    "files.associations": {
+        "terragrunt.hcl": "terraform",
+        "*.tfvars": "terraform",
+        "*.tf": "terraform",
+        "*.tf.override": "terraform",
+        "param.h": "c",
+        "fcntl.h": "c",
+        "fs.h": "c",
+        "user.h": "c",
+        "array": "c",
+        "string": "c",
+        "string_view": "c",
+        "vector": "c",
+        "file.h": "c"
+    }
+}
